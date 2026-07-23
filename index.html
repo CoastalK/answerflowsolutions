@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnswerFlow — Never miss another call. Or another job.</title>
+<meta name="description" content="AnswerFlow answers your business phone 24/7, books jobs, and texts you a summary of every call. Built for HVAC, plumbing, electrical, and home-service pros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b1524;
+    --ink-2:#33435a;
+    --muted:#5f6f83;
+    --page:#f7f9fc;
+    --card:#eef1f6;
+    --white:#ffffff;
+    --navy:#0a182e;
+    --navy-2:#0e2246;
+    --blue:#4f7dff;
+    --blue-ink:#2f5df1;
+    --teal:#25d0c4;
+    --line:#e2e7ef;
+    --line-dark:rgba(255,255,255,.12);
+    --r-lg:22px;
+    --r-md:14px;
+    --serif:'Instrument Serif',serif;
+    --sans:'Inter',sans-serif;
+    --mono:'Space Mono',monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--page);
+    line-height:1.65;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;}
+
+  .serif{font-family:var(--serif);font-weight:400;letter-spacing:-0.01em;}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.9rem,9vw,5.6rem);line-height:1.04;letter-spacing:-0.015em;}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.08;letter-spacing:-0.01em;}
+  h3{font-family:var(--sans);font-weight:600;font-size:1.08rem;letter-spacing:-0.01em;}
+
+  .wrap{width:min(1120px,92%);margin:0 auto;}
+  section{padding:6rem 0;}
+  @media(min-width:760px){section{padding:8rem 0;}}
+
+  .label{
+    font-family:var(--sans);
+    font-size:.74rem;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--blue-ink);
+    display:block;
+    margin-bottom:1.1rem;
+  }
+  .on-dark .label{color:#9db8ff;}
+  .lead{color:var(--muted);font-size:1.1rem;max-width:36em;}
+  .on-dark .lead{color:#aebdd6;}
+  .center{text-align:center;}
+  .center .lead{margin-left:auto;margin-right:auto;}
+
+  /* Buttons — pill style */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    font-family:var(--sans);font-weight:600;font-size:.95rem;
+    text-decoration:none;cursor:pointer;
+    border-radius:999px;
+    padding:.85rem 1.7rem;
+    border:1.5px solid transparent;
+    transition:transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn:active{transform:translateY(0);}
+  .btn-dark{background:var(--ink);color:#fff;}
+  .btn-dark:hover{background:#1a2b44;box-shadow:0 8px 24px rgba(11,21,36,.25);}
+  .btn-light{background:#fff;color:var(--ink);}
+  .btn-light:hover{box-shadow:0 8px 24px rgba(0,0,0,.25);}
+  .btn-outline{border-color:var(--line);color:var(--ink);background:transparent;}
+  .btn-outline:hover{border-color:var(--ink);}
+  .btn-outline-dark{border-color:rgba(255,255,255,.35);color:#fff;background:transparent;}
+  .btn-outline-dark:hover{border-color:#fff;}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:999px;}
+
+  /* Floating pill header */
+  .header-shell{position:fixed;top:14px;left:0;right:0;z-index:60;pointer-events:none;}
+  .nav{
+    pointer-events:auto;
+    width:min(1120px,94%);margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(15,30,60,.08);
+    border-radius:999px;
+    padding:.55rem .6rem .55rem 1.2rem;
+    box-shadow:0 6px 30px rgba(10,24,46,.08);
+  }
+  .logo{
+    font-weight:700;font-size:1.05rem;letter-spacing:-.02em;
+    color:var(--ink);text-decoration:none;
+    display:flex;align-items:center;gap:.55rem;
+  }
+  .logo-dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--blue);
+    box-shadow:0 0 0 0 rgba(79,125,255,.45);
+    animation:livepulse 2.4s infinite;
+  }
+  .nav .btn{padding:.6rem 1.2rem;font-size:.88rem;}
+  @keyframes livepulse{
+    0%{box-shadow:0 0 0 0 rgba(79,125,255,.45);}
+    70%{box-shadow:0 0 0 9px rgba(79,125,255,0);}
+    100%{box-shadow:0 0 0 0 rgba(79,125,255,0);}
+  }
+
+  /* HERO — aurora gradient */
+  .hero{
+    position:relative;overflow:hidden;
+    background:radial-gradient(120% 100% at 50% 0%, #10264d 0%, var(--navy) 55%, #071120 100%);
+    color:#fff;
+    padding:9.5rem 0 6rem;
+    border-radius:0 0 32px 32px;
+  }
+  .aurora{position:absolute;inset:-20%;pointer-events:none;filter:blur(70px);opacity:.75;}
+  .aurora span{position:absolute;border-radius:50%;}
+  .aurora .a1{width:55vw;height:55vw;background:#1d4fd8;top:-10%;left:-8%;animation:drift1 22s ease-in-out infinite alternate;}
+  .aurora .a2{width:45vw;height:45vw;background:#0d7f8f;bottom:-15%;right:-5%;animation:drift2 26s ease-in-out infinite alternate;}
+  .aurora .a3{width:30vw;height:30vw;background:#3b2f86;top:30%;right:20%;animation:drift1 30s ease-in-out infinite alternate-reverse;}
+  @keyframes drift1{from{transform:translate(0,0) scale(1);}to{transform:translate(6vw,4vh) scale(1.12);}}
+  @keyframes drift2{from{transform:translate(0,0) scale(1);}to{transform:translate(-5vw,-5vh) scale(1.08);}}
+  .hero-inner{position:relative;z-index:1;text-align:center;}
+  .hero .label{color:#9db8ff;}
+  .hero h1 em{font-style:italic;color:#bcd0ff;}
+  .hero .lead{margin:1.6rem auto 2.4rem;}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;}
+  .hero-note{
+    margin-top:1.4rem;font-family:var(--mono);font-size:.76rem;color:#7e93b6;letter-spacing:.02em;
+  }
+
+  /* Signature call card — glass */
+  .call-card{
+    position:relative;z-index:1;
+    margin:3.5rem auto 0;
+    max-width:430px;
+    background:rgba(10,22,42,.55);
+    border:1px solid var(--line-dark);
+    border-radius:var(--r-lg);
+    padding:1.5rem;
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    box-shadow:0 30px 80px rgba(3,10,24,.5);
+    text-align:left;
+  }
+  .cc-head{display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem;}
+  .cc-ring{
+    position:relative;width:46px;height:46px;flex:none;border-radius:50%;
+    background:rgba(79,125,255,.14);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cc-ring svg{width:20px;height:20px;}
+  .cc-ring::before,.cc-ring::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    border:1.5px solid var(--teal);opacity:0;
+  }
+  .ringing .cc-ring::before{animation:ring 1.4s ease-out infinite;}
+  .ringing .cc-ring::after{animation:ring 1.4s .5s ease-out infinite;}
+  @keyframes ring{0%{transform:scale(1);opacity:.8;}100%{transform:scale(1.9);opacity:0;}}
+  .cc-title{font-weight:600;color:#fff;font-size:.98rem;}
+  .cc-status{font-family:var(--mono);font-size:.72rem;color:#8aa0c2;}
+  .answered .cc-status{color:var(--teal);}
+  .cc-body{display:flex;flex-direction:column;gap:.55rem;min-height:176px;}
+  .cc-line{
+    max-width:88%;padding:.55rem .8rem;border-radius:12px;
+    font-size:.86rem;line-height:1.45;
+    opacity:0;transform:translateY(8px);
+    transition:opacity .4s ease, transform .4s ease;
+  }
+  .cc-line.show{opacity:1;transform:none;}
+  .cc-ai{background:rgba(79,125,255,.16);color:#dbe6ff;border-top-left-radius:4px;align-self:flex-start;}
+  .cc-caller{background:rgba(255,255,255,.09);color:#e8eef7;border-top-right-radius:4px;align-self:flex-end;}
+  .cc-foot{margin-top:1.1rem;display:flex;flex-direction:column;gap:.5rem;}
+  .cc-chip{
+    display:flex;align-items:center;gap:.55rem;
+    background:rgba(255,255,255,.06);border:1px solid var(--line-dark);
+    border-radius:10px;padding:.55rem .8rem;
+    font-family:var(--mono);font-size:.72rem;color:#cfe0f5;
+    opacity:0;transform:translateY(8px);
+    transition:opacity .4s ease, transform .4s ease;
+  }
+  .cc-chip.show{opacity:1;transform:none;}
+  .cc-chip .tick{color:var(--teal);font-weight:700;}
+
+  /* Scroll reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* Comparison — Retell-style solution cards */
+  .compare{display:grid;gap:1rem;margin-top:3rem;}
+  @media(min-width:900px){.compare{grid-template-columns:repeat(3,1fr);}}
+  .cmp{
+    border-radius:var(--r-lg);
+    padding:1.8rem 1.6rem;
+    background:var(--card);
+    display:flex;flex-direction:column;gap:1.1rem;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .cmp:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(10,24,46,.1);}
+  .cmp .cmp-tag{
+    font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);
+  }
+  .cmp h3{font-size:1.35rem;font-weight:600;}
+  .cmp ul{list-style:none;display:flex;flex-direction:column;gap:.7rem;font-size:.92rem;color:var(--ink-2);}
+  .cmp li{display:flex;gap:.6rem;align-items:flex-start;}
+  .cmp li .x{color:#b06a6a;font-weight:700;flex:none;}
+  .cmp li .c{color:var(--teal);font-weight:700;flex:none;}
+  .cmp-dark{
+    background:linear-gradient(160deg,var(--navy-2),var(--navy));
+    color:#fff;
+    box-shadow:0 20px 50px rgba(8,20,40,.35);
+  }
+  .cmp-dark .cmp-tag{color:#9db8ff;}
+  .cmp-dark ul{color:#d5e0f2;}
+  .cmp-dark:hover{box-shadow:0 26px 60px rgba(8,20,40,.5);}
+
+  /* How it works */
+  .steps{display:grid;gap:1rem;margin-top:3rem;counter-reset:step;}
+  @media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr);}}
+  .step{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:1.8rem 1.6rem;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .step:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(10,24,46,.08);}
+  .step::before{
+    counter-increment:step;content:counter(step,decimal-leading-zero);
+    font-family:var(--mono);font-size:.8rem;color:var(--blue-ink);
+    display:block;margin-bottom:1rem;
+  }
+  .step h3{margin-bottom:.5rem;}
+  .step p{color:var(--muted);font-size:.94rem;}
+
+  /* What it does */
+  .does-grid{display:grid;gap:1rem;margin-top:3rem;}
+  @media(min-width:700px){.does-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(min-width:1020px){.does-grid{grid-template-columns:repeat(3,1fr);}}
+  .does{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:1.6rem;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .does:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(10,24,46,.08);border-color:#cdd8ea;}
+  .does .ico{
+    width:40px;height:40px;border-radius:12px;
+    background:rgba(79,125,255,.1);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:1rem;
+  }
+  .does .ico svg{width:19px;height:19px;stroke:var(--blue-ink);}
+  .does h3{margin-bottom:.35rem;font-size:1rem;}
+  .does p{color:var(--muted);font-size:.92rem;}
+
+  /* Founder offer */
+  .founder{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:var(--r-lg);
+    padding:2.2rem 2rem;
+    display:grid;gap:1.4rem;
+    margin-bottom:3rem;
+    position:relative;overflow:hidden;
+  }
+  .founder::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--blue),var(--teal));
+  }
+  @media(min-width:860px){.founder{grid-template-columns:1fr auto;align-items:center;}}
+  .founder h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin-bottom:.5rem;}
+  .founder p{color:var(--muted);font-size:.98rem;max-width:46em;}
+
+  /* Pricing */
+  .tiers{display:grid;gap:1rem;}
+  @media(min-width:900px){.tiers{grid-template-columns:repeat(3,1fr);align-items:stretch;}}
+  .tier{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:2rem 1.7rem;display:flex;flex-direction:column;position:relative;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .tier:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(10,24,46,.08);}
+  .tier.popular{
+    background:linear-gradient(160deg,var(--navy-2),var(--navy));
+    color:#fff;border-color:transparent;
+    box-shadow:0 24px 60px rgba(8,20,40,.35);
+  }
+  .pop-badge{
+    position:absolute;top:1.4rem;right:1.4rem;
+    background:rgba(79,125,255,.2);color:#bcd0ff;
+    font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    padding:.3rem .75rem;border-radius:999px;
+  }
+  .tier .tname{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;}
+  .tier.popular .tname{color:#9db8ff;}
+  .price{font-family:var(--serif);font-weight:400;font-size:3rem;line-height:1;}
+  .price small{font-family:var(--sans);font-size:.95rem;color:var(--muted);}
+  .tier.popular .price small{color:#aebdd6;}
+  .tier .vol{color:var(--muted);font-size:.93rem;margin:.7rem 0 1.1rem;}
+  .tier.popular .vol{color:#c4d1e6;}
+  .setup{
+    font-family:var(--mono);font-size:.74rem;color:var(--muted);
+    margin-bottom:1.6rem;padding:.65rem .8rem;
+    background:var(--card);border-radius:10px;
+  }
+  .tier.popular .setup{background:rgba(255,255,255,.07);color:#aebdd6;}
+  .setup s{opacity:.6;}
+  .setup b{color:var(--blue-ink);font-weight:700;}
+  .tier.popular .setup b{color:var(--teal);}
+  .tier .btn{margin-top:auto;}
+  .pricing-note{margin-top:2.4rem;text-align:center;color:var(--muted);font-size:1rem;}
+  .pricing-note b{color:var(--ink);font-weight:600;}
+
+  /* Demo band — giant serif moment */
+  .demo-band{
+    background:radial-gradient(110% 130% at 50% 100%, #10264d 0%, var(--navy) 60%, #071120 100%);
+    color:#fff;text-align:center;
+    border-radius:32px;
+    width:min(1200px,96%);margin:0 auto;
+    position:relative;overflow:hidden;
+  }
+  .demo-band .aurora{opacity:.5;}
+  .demo-band .inner{position:relative;z-index:1;}
+  .demo-band h2{font-size:clamp(2.6rem,7vw,4.6rem);margin:1.2rem 0;}
+  .demo-band h2 em{font-style:italic;color:#bcd0ff;}
+  .soon-pill{
+    display:inline-flex;align-items:center;gap:.6rem;
+    font-family:var(--mono);font-size:.74rem;color:#cfe0f5;
+    border:1px solid rgba(255,255,255,.2);border-radius:999px;
+    padding:.5rem 1.1rem;
+  }
+  .soon-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:livepulse 2.4s infinite;}
+  .demo-band .lead{margin:0 auto 2.2rem;}
+
+  /* FAQ */
+  .faq-list{margin-top:3rem;display:flex;flex-direction:column;gap:.7rem;max-width:760px;margin-left:auto;margin-right:auto;}
+  .faq-list details{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);
+    padding:0 1.3rem;
+    transition:border-color .2s ease;
+  }
+  .faq-list details[open]{border-color:#cdd8ea;}
+  .faq-list summary{
+    cursor:pointer;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+    padding:1.1rem 0;font-weight:600;font-size:1rem;
+  }
+  .faq-list summary::-webkit-details-marker{display:none;}
+  .faq-list summary::after{
+    content:"+";font-weight:400;font-size:1.4rem;color:var(--blue-ink);
+    transition:transform .2s ease;flex:none;line-height:1;
+  }
+  .faq-list details[open] summary::after{transform:rotate(45deg);}
+  .faq-list details p{padding:0 0 1.2rem;color:var(--muted);font-size:.95rem;}
+
+  /* Contact form */
+  .form-card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:2.2rem;max-width:640px;margin:3rem auto 0;
+  }
+  .field{margin-bottom:1.15rem;}
+  .field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.4rem;}
+  .field label .req{color:var(--blue-ink);}
+  .field input,.field textarea{
+    width:100%;font:inherit;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:12px;
+    padding:.8rem .95rem;background:var(--page);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .field input:focus-visible,.field textarea:focus-visible{
+    outline:none;border-color:var(--blue);background:var(--white);
+    box-shadow:0 0 0 3px rgba(79,125,255,.18);
+  }
+  .field textarea{min-height:130px;resize:vertical;}
+  .hp{position:absolute;left:-9999px;top:auto;height:1px;width:1px;overflow:hidden;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .form-status{margin-top:1.1rem;font-size:.93rem;display:none;padding:.9rem 1.1rem;border-radius:12px;}
+  .form-status.ok{display:block;background:#e9f8f2;color:#136a49;border:1px solid #bde6d3;}
+  .form-status.err{display:block;background:#fdefef;color:#8a2b2b;border:1px solid #f0caca;}
+
+  /* Final CTA + footer */
+  .final h2{margin-bottom:1rem;}
+  .final .cta-row{margin-top:2.2rem;}
+  footer{
+    color:#7e93b6;background:var(--navy);
+    padding:3rem 0 3.4rem;font-size:.85rem;
+    border-radius:32px 32px 0 0;
+  }
+  .foot-grid{display:flex;flex-wrap:wrap;gap:1.6rem;justify-content:space-between;align-items:flex-start;}
+  footer .logo{color:#fff;}
+  footer p{max-width:38em;}
+  .fineprint{margin-top:1.6rem;font-size:.76rem;color:#54688a;font-family:var(--mono);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation:none !important;transition:none !important;}
+    .cc-line,.cc-chip{opacity:1;transform:none;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="header-shell">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top"><span class="logo-dot" aria-hidden="true"></span> AnswerFlow</a>
+    <a class="btn btn-dark" href="https://calendly.com/answerflow" target="_blank" rel="noopener">Book a setup call</a>
+  </nav>
+</div>
+
+<main id="top">
+
+  <!-- 1. HERO -->
+  <section class="hero on-dark">
+    <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+    <div class="wrap hero-inner">
+      <span class="label">24/7 phone answering for the trades</span>
+      <h1>Never miss another call.<br><em>Or another job.</em></h1>
+      <p class="lead">AnswerFlow answers your business phone around the clock — books the job, captures the lead, and texts you what happened. Every call. Even the ones at 2am.</p>
+      <div class="cta-row">
+        <a class="btn btn-light" href="https://calendly.com/answerflow" target="_blank" rel="noopener">Book a 15-min setup call</a>
+        <a class="btn btn-outline-dark" href="#contact">Ask a question</a>
+      </div>
+      <p class="hero-note">month-to-month · cancel anytime · live in about a day</p>
+
+      <!-- Signature element -->
+      <div class="call-card" id="callCard" aria-label="Example of AnswerFlow answering a call">
+        <div class="cc-head">
+          <div class="cc-ring" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#25d0c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="cc-title" id="ccTitle">Incoming call</div>
+            <div class="cc-status" id="ccStatus">Saturday · 7:42 pm</div>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-line cc-ai" data-step="1">Thanks for calling — how can I help you tonight?</div>
+          <div class="cc-line cc-caller" data-step="2">My AC just quit and it's still 88 out. Can somebody come tomorrow?</div>
+          <div class="cc-line cc-ai" data-step="3">I can get you on the schedule. How's tomorrow at 8am? I'll flag it as a priority for the tech.</div>
+        </div>
+        <div class="cc-foot">
+          <div class="cc-chip" data-step="4"><span class="tick" aria-hidden="true">✓</span> job booked — tomorrow, 8:00 am</div>
+          <div class="cc-chip" data-step="5"><span class="tick" aria-hidden="true">✓</span> summary texted to you</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THE PROBLEM -->
+  <section>
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="label">The problem</span>
+        <h2>Every missed call is a customer<br>dialing your <span class="serif" style="font-style:italic;">competitor</span></h2>
+        <p class="lead" style="margin-top:1.2rem;">The call comes in while you're under a sink, up a ladder, or asleep. People don't leave voicemails anymore — they call the next name on the list. Here's how the options stack up.</p>
+      </div>
+      <div class="compare">
+        <div class="cmp reveal">
+          <span class="cmp-tag">What most shops have</span>
+          <h3>Voicemail</h3>
+          <ul>
+            <li><span class="x">✕</span> Most callers hang up and dial the next company</li>
+            <li><span class="x">✕</span> Nothing gets booked while you're on a job</li>
+            <li><span class="x">✕</span> After-hours emergencies go to your competitor</li>
+            <li><span class="x">✕</span> You spend evenings returning calls that went cold</li>
+          </ul>
+        </div>
+        <div class="cmp reveal">
+          <span class="cmp-tag">The expensive fix</span>
+          <h3>Human receptionist</h3>
+          <ul>
+            <li><span class="x">✕</span> Costs a full salary — for business hours only</li>
+            <li><span class="x">✕</span> Sick days, breaks, vacations, turnover</li>
+            <li><span class="x">✕</span> Nights and weekends still go to voicemail</li>
+            <li><span class="x">✕</span> Often takes a message instead of booking the job</li>
+          </ul>
+        </div>
+        <div class="cmp cmp-dark reveal">
+          <span class="cmp-tag">AnswerFlow</span>
+          <h3>An AI receptionist that books the work</h3>
+          <ul>
+            <li><span class="c">✓</span> Answers every call, 24/7 — no hold, no voicemail</li>
+            <li><span class="c">✓</span> Books and reschedules real jobs on your calendar</li>
+            <li><span class="c">✓</span> Texts you emergencies instantly</li>
+            <li><span class="c">✓</span> A fraction of the cost of a salary</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. HOW IT WORKS -->
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="label">How it works</span>
+        <h2>Live in about a day.<br><span style="font-style:italic;">Three steps.</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <h3>We set it up on your business</h3>
+          <p>We load your services, your service area, your hours, and how you like jobs booked. Usually done in a day.</p>
+        </div>
+        <div class="step reveal">
+          <h3>You forward your line</h3>
+          <p>Keep your existing number and forward it, or use a fresh number for ads and your truck. Either works.</p>
+        </div>
+        <div class="step reveal">
+          <h3>It answers every call</h3>
+          <p>Greets the caller, books the job, captures the lead, and texts you a summary the moment they hang up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WHAT IT DOES -->
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="label">What it does</span>
+        <h2>A receptionist that<br><span style="font-style:italic;">never clocks out</span></h2>
+      </div>
+      <div class="does-grid">
+        <div class="does reveal">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <h3>Answers 24/7</h3><p>Days, nights, weekends, holidays. No hold music, no "please leave a message."</p>
+        </div>
+        <div class="does reveal">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <h3>Books and reschedules</h3><p>Puts real jobs on your calendar and handles the "can we move it to Thursday?" calls too.</p>
+        </div>
+        <div class="does reveal">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <h3>Captures every lead</h3><p>Name, number, address, and what they need — written down every time, lost never.</p>
+        </div>
+        <div class="does reveal">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></div>
+          <h3>After-hours coverage</h3><p>Overnight callers get a tentative slot and a guaranteed callback — so they stop dialing your competitors.</p>
+        </div>
+        <div class="does reveal">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <h3>Instant emergency alerts</h3><p>Burst pipe? No heat with a baby in the house? You get a text the second the call ends.</p>
+        </div>
+        <div class="does reveal">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>A summary after every call</h3><p>Who called, what they wanted, what got booked — in one clean text. Read it between jobs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5b + 5. FOUNDER OFFER + PRICING -->
+  <section id="pricing" style="padding-top:0;">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="label">Pricing</span>
+        <h2>Simple plans<br><span style="font-style:italic;">by call volume</span></h2>
+        <p class="lead" style="margin:1.2rem auto 3rem;">Month-to-month. Cancel anytime. No contracts, no surprises.</p>
+      </div>
+
+      <div class="founder reveal">
+        <div>
+          <span class="label" style="margin-bottom:.6rem;">Founding customer offer</span>
+          <h3>Founder pricing, locked in for life</h3>
+          <p>We're a new company, and our first customers get the best deal we'll ever offer: setup is free, and your monthly rate never goes up for as long as you stay. That's it — no countdown clock, no fine print games.</p>
+        </div>
+        <a class="btn btn-dark" href="https://calendly.com/answerflow" target="_blank" rel="noopener">Claim founder pricing</a>
+      </div>
+
+      <div class="tiers">
+        <div class="tier reveal">
+          <span class="tname">Starter</span>
+          <div class="price">$249<small>/mo</small></div>
+          <p class="vol">Up to ~250 minutes of calls a month. Right for solo operators.</p>
+          <p class="setup">setup: <s>$300</s> <b>waived for founding customers</b></p>
+          <a class="btn btn-outline" href="https://calendly.com/answerflow" target="_blank" rel="noopener">Book a setup call</a>
+        </div>
+        <div class="tier popular reveal">
+          <span class="pop-badge">Most popular</span>
+          <span class="tname">Growing</span>
+          <div class="price">$549<small>/mo</small></div>
+          <p class="vol">Up to ~1,000 minutes a month. Right for busy solos and small crews.</p>
+          <p class="setup">setup: <s>$750</s> <b>waived for founding customers</b></p>
+          <a class="btn btn-light" href="https://calendly.com/answerflow" target="_blank" rel="noopener">Book a setup call</a>
+        </div>
+        <div class="tier reveal">
+          <span class="tname">High volume</span>
+          <div class="price">$999<small>/mo</small></div>
+          <p class="vol">Up to ~3,000 minutes a month. Right for multi-truck operations.</p>
+          <p class="setup">setup: <s>$1,500</s> <b>waived for founding customers</b></p>
+          <a class="btn btn-outline" href="https://calendly.com/answerflow" target="_blank" rel="noopener">Book a setup call</a>
+        </div>
+      </div>
+
+      <p class="pricing-note reveal">Think of it this way: <b>one booked job usually covers the whole month.</b> Every call after that is profit you were missing.</p>
+    </div>
+  </section>
+
+  <!-- 6. DEMO BAND -->
+  <section class="demo-band on-dark">
+    <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span></div>
+    <div class="wrap inner reveal">
+      <div class="soon-pill"><span class="dot" aria-hidden="true"></span> live phone demo — available now</div>
+      <h2>Call a live demo <em>right now.</em></h2>
+      <p class="lead">Dial in and talk to our live receptionist — hear exactly what your customers will hear when they call your business. Yes, your AI agent can check your calendar and book appointments for you, too.</p>
+      <div class="cta-row">
+        <a class="btn btn-light" href="tel:+18542120196">Call (854) 212-0196</a>
+        <a class="btn btn-outline-dark" href="https://calendly.com/answerflow" target="_blank" rel="noopener">Book your appointment</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section>
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="label">Questions</span>
+        <h2>Straight <span style="font-style:italic;">answers</span></h2>
+      </div>
+      <div class="faq-list reveal">
+        <details>
+          <summary>Is it hard to set up?</summary>
+          <p>No. We do the setup for you — your services, your area, your booking rules. Most businesses are live in about a day.</p>
+        </details>
+        <details>
+          <summary>Do I keep my phone number?</summary>
+          <p>Yes. You keep your number and simply forward it. Or, if you'd rather, we can set you up with a fresh number to use on ads and your truck.</p>
+        </details>
+        <details>
+          <summary>What if it can't answer something?</summary>
+          <p>It never guesses. If a caller asks something it can't handle, it takes a detailed message or texts you right away so you can jump in.</p>
+        </details>
+        <details>
+          <summary>Is there a contract?</summary>
+          <p>No. Everything is month-to-month and you can cancel anytime.</p>
+        </details>
+        <details>
+          <summary>How fast can I go live?</summary>
+          <p>Usually within a day of our setup call. Forward your line and it starts answering.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT FORM -->
+  <section id="contact" style="padding-top:0;">
+    <div class="wrap">
+      <div class="center reveal">
+        <span class="label">Get in touch</span>
+        <h2>Ask a question<br><span style="font-style:italic;">or request info</span></h2>
+        <p class="lead" style="margin-top:1.2rem;">No pressure, no sales script. Tell us what you're wondering and we'll get back to you within one business day.</p>
+      </div>
+
+      <form class="form-card reveal" id="contactForm" novalidate>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input type="text" id="f-name" name="name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="f-email">Your email <span class="req" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <input type="email" id="f-email" name="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="f-biz">Business name</label>
+          <input type="text" id="f-biz" name="business" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="f-msg">What would you like to know?</label>
+          <textarea id="f-msg" name="message"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="f-hp">Leave this field empty</label>
+          <input type="text" id="f-hp" name="botcheck" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-dark" id="sendBtn">Send it</button>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 9. FINAL CTA -->
+  <section class="final center" style="padding-top:0;">
+    <div class="wrap reveal">
+      <h2>Your phone is ringing right now.<br><span style="font-style:italic;">Is anyone answering?</span></h2>
+      <p class="lead" style="margin:1.2rem auto 0;">Fifteen minutes is all it takes to see how it works. Live in about a day.</p>
+      <div class="cta-row">
+        <a class="btn btn-dark" href="https://calendly.com/answerflow" target="_blank" rel="noopener">Book a 15-min setup call</a>
+        <a class="btn btn-outline" href="#contact">Ask a question</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top"><span class="logo-dot" aria-hidden="true"></span> AnswerFlow</a>
+        <p style="margin-top:.9rem;">24/7 AI phone answering for home-service businesses. Serving NMB, Myrtle Beach, and surrounding areas — open to home-service businesses anywhere in the US.</p>
+      </div>
+      <a class="btn btn-light" href="https://calendly.com/answerflow" target="_blank" rel="noopener">Book a setup call</a>
+    </div>
+    <p class="fineprint">© 2026 AnswerFlow. Pricing and offers subject to change; founding-customer rates are locked in at signup for as long as your service stays active.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Hero call animation ---------- */
+  var card = document.getElementById('callCard');
+  var title = document.getElementById('ccTitle');
+  var status = document.getElementById('ccStatus');
+  var steps = card.querySelectorAll('[data-step]');
+
+  function setAnswered(on){
+    card.classList.toggle('answered', on);
+    card.classList.toggle('ringing', !on);
+    title.textContent = on ? 'AnswerFlow answered' : 'Incoming call';
+    status.textContent = on ? 'on the line · saturday, 7:42 pm' : 'Saturday · 7:42 pm';
+  }
+  function resetCard(){
+    steps.forEach(function(el){ el.classList.remove('show'); });
+    setAnswered(false);
+  }
+  function playLoop(){
+    resetCard();
+    setTimeout(function(){ setAnswered(true); }, 1600);
+    var delay = 2100;
+    steps.forEach(function(el){
+      setTimeout(function(){ el.classList.add('show'); }, delay);
+      delay += 1300;
+    });
+    setTimeout(playLoop, delay + 3500);
+  }
+  if (reduced) {
+    setAnswered(true);
+    steps.forEach(function(el){ el.classList.add('show'); });
+  } else {
+    card.classList.add('ringing');
+    playLoop();
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if (reduced || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- Contact form (Web3Forms) ---------- */
+  var form = document.getElementById('contactForm');
+  var btn = document.getElementById('sendBtn');
+  var out = document.getElementById('formStatus');
+
+  function show(kind, msg){
+    out.className = 'form-status ' + kind;
+    out.textContent = msg;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (form.botcheck.value) { return; }
+
+    var email = form.email.value.trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      show('err', 'Please enter a valid email address so we can get back to you.');
+      form.email.focus();
+      return;
+    }
+
+    var payload = {
+      access_key: '9ed717ce-1639-4c16-986a-9141c5c86dc2',
+      subject: 'New question from the AnswerFlow website',
+      from_name: 'AnswerFlow website',
+      name: form.name.value.trim(),
+      email: email,
+      business: form.business.value.trim(),
+      message: form.message.value.trim()
+    };
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    out.className = 'form-status';
+    out.textContent = '';
+
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(function(res){ return res.json(); })
+    .then(function(data){
+      if (data.success) {
+        form.reset();
+        show('ok', "Thanks — we'll get back to you within one business day.");
+      } else {
+        show('err', "That didn't go through. Please try again in a moment.");
+      }
+    })
+    .catch(function(){
+      show('err', "That didn't go through. Please check your connection and try again.");
+    })
+    .finally(function(){
+      btn.disabled = false;
+      btn.textContent = 'Send it';
+    });
+  });
+})();
+</script>
+</body>
+</html>
